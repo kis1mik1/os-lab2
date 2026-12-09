@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "configure",
+      "type": "process",
+      "command": "cmake",
+      "args": ["-S", ".", "-B", "build", "-DCMAKE_BUILD_TYPE=Debug"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "windows": {
+        "args": ["-S", ".", "-B", "build", "-G", "MinGW Makefiles", "-DCMAKE_BUILD_TYPE=Debug"],
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "env": { "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}" }
+        }
+      }
+    },
+    {
+      "label": "build",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--build", "build"],
+      "dependsOn": "configure",
+      "options": { "cwd": "${workspaceFolder}" },
+      "windows": {
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "env": { "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}" }
+        }
+      },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}
